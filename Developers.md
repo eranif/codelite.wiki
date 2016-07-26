@@ -1,0 +1,8 @@
+* [[Building CodeLite - Linux]]
+* [[Debugging CodeLite - Linux]]
+* [[Building CodeLite - Windows]] 
+* [[Building CodeLite - OSX]]
+* [[Building Clang (All Platforms)]]
+* [[Building wxWidgets for Windows]]
+* [[Coding Guidelines]]
+* [[Creating a Plugin]]
