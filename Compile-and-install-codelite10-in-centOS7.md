@@ -18,7 +18,7 @@ Once this was done,we would start to install some other dependencies:
 
 `sudo yum install libssh-devel`
 
-Basically,if we have installed those necessary components including some others tools such as the compiler and clang etc,
+Basically,if we have installed those necessary components including some other tools such as the compiler and clang etc,
 there would be no more issues that prevent us from compiling and installing the codelite.
 Let's enter _codelite-10.0_,and start to compile and install codelite:
 
