@@ -1,4 +1,4 @@
-This article tells how to compile and install codelite 10 in cent-os 7.
+This article tells how to compile and install codelite 10 in cent-os 7 from source code.
 First of all,download the source of the codelite 10 and extract it anywhere.
 For instance, the source code is extracted into a folder named _codelite-10.0_.
 Before we start to compile,we need to install the dependencies:
