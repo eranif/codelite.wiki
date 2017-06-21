@@ -29,8 +29,9 @@ Let's enter _codelite-10.0_,and start to compile and install codelite:
 `make install`
 
 Pay attention to the cmake params:
--DCOPY_WX_LIBS=1 Incorporate the wxWidgets libs into CodeLite so the binary doesn't depend on them. default is 0
--DWITH_WXPATH=<fullpath>,Specify a particular wxWidgets build to use. The format must be /path/to/different_wx-config/directory/
 
+`-DCOPY_WX_LIBS=1 Incorporate the wxWidgets libs into CodeLite so the binary doesn't depend on them. default is 0`
+
+`-DWITH_WXPATH=<fullpath>,Specify a particular wxWidgets build to use. The format must be /path/to/different_wx-config/directory/`
 
 Just install it if any error happens which usually caused by the missed dependency during the _cmake_ step.All we need is some patience to wait till all those works done!
