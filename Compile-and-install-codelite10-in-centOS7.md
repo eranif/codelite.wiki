@@ -28,4 +28,4 @@ Let's enter _codelite-10.0_,and start to compile and install codelite:
 
 `make install`
 
-Just install the dependency if any error happens which usually caused by other dependency during the _cmake_ step.All we need is some patience to wait till all those works done!
+Just install it if any error happens which usually caused by the missed dependency during the _cmake_ step.All we need is some patience to wait till all those works done!
