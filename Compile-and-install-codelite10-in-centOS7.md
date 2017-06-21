@@ -15,6 +15,7 @@ This step could take a quite long time.
 Once this was done,we would start to install some other dependencies:
 
 `sudo yum install libssh`
+
 `sudo yum install libssh-devel`
 
 Basically,if we have installed those necessary components such as the compiler and clang etc,
@@ -22,7 +23,9 @@ there would be no more issues that prevent us to compile and install the codelit
 Let's enter _codelite-10.0_,and start to compile and install codelite:
 
 `cmake -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release`
+
 `make -j4`
+
 `make install`
 
 Just install the dependency if any error happens which usually caused by other dependency during the _cmake_ step.All we need is some patience to wait till all those works done!
