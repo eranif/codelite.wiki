@@ -1,4 +1,4 @@
-In recent CodeLite versions on Linux, the terminal used to show any output from the debugged program is xterm. While this does work, it's not everyone's idea of a modern gui program; in particular by default it has no scrollbar, and standard keyboard shortcuts for Copy/Cute/Paste/SelectAll etc don't work.
+In recent CodeLite versions on Linux, the terminal used to show any output from the debugged program is xterm. While this does work, it's not everyone's idea of a modern gui program; in particular by default it has no scrollbar, and standard keyboard shortcuts for Copy/Cut/Paste/SelectAll etc don't work.
 
 Fortunately xterm is highly configurable. Some distros have started this process: debian, openSUSE and fedora use black-on-white colouration rather than the default 1980s white-on-black, and openSUSE and fedora also have a basic scrollbar.
 
