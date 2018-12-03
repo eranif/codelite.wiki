@@ -46,7 +46,7 @@ make -j8 && sudo make install
 * If you wish to build for GTK3, change the configure line to include `--with-gtk=3`
 * Replace `/home/eran/` with your actual user name
 
-# Building CodeLite and installing CodeLite
+# Building and installing CodeLite
 
 Assuming you checked out your CodeLite sources into `/home/eran/devl/codelite`:
 
