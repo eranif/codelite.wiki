@@ -1,1 +1,6 @@
-Welcome to the codelite wiki!
+Welcome to the CodeLite wiki!
+
+# Building CodeLite
+## Linux
+
+
