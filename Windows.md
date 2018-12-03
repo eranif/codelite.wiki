@@ -14,6 +14,9 @@ First, you will need to clone `wxWidgets` from our repository. To do this, open 
 
 ```bash
 git clone https://github.com/eranif/wxWidgets.git
+cd C:\src\wxWidgets\
+git submodule init
+git submodule update
 ```
 Next, CodeLite requires graphics context to be enabled, however, this is disabled by default under Windows.
 To enable this, open a terminal and type:
