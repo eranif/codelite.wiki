@@ -1,20 +1,20 @@
-##General##
+# General
 
-First let me begin by saying that codelite does not parse macros, nor it does not attempt to resolve them.
+First let me begin by saying that CodeLite does not parse macros, nor it does not attempt to resolve them.
 
-So... what DOES codelite do?
+So... what DOES CodeLite do?
 
-codelite manages an internal 'Token' replacement table which helps it during the parsing stage to perform simple string replacements.
+CodeLite manages an internal 'Token' replacement table which helps it during the parsing stage to perform simple string replacements.
 
 The 'Token' replacement table is accessible from the main menu: `Settings -> Tags Settings -> Advanced tab`
 
-Note that codelite's default installation comes with a populated 'Token' table which manages most of the commonly used macros in the STL, wxWidgets and QT.
+Note that CodeLite's default installation comes with a populated 'Token' table which manages most of the commonly used macros in the STL, wxWidgets and QT.
 
 Also, each time you add / remove entries to this table you need to re-tag your workspace (full) from the main menu: `Workspace -> Retag workspace (full)`
 
 ##Various types of token entries##
 
-###Type 1: X=Y entry###
+###Type 1: X=Y entry
 
 Lets say that you have the following code snippet:
 
@@ -33,7 +33,7 @@ This can be easily fixed by adding the following entry to the 'Token' table:
 CLASS=class
 ```
 
-###Type 2: Ignore entry###
+### Type 2: Ignore entry
 
 Many APIs are using functions / class decorators which can also confuse the parser, take for example the following code:
 
@@ -94,7 +94,7 @@ PyAPI_FUNC(%0)=%0
 
 In the above example `PyAPI_FUNC(void*)`:
 * %0 is void*
-* Whenever codelite matches a string to the pattern, it will replace PyAPI_FUNC(%0) with %0 so codelite will successfully display the function prototype
+* Whenever CodeLite matches a string to the pattern, it will replace PyAPI_FUNC(%0) with %0 so CodeLite will successfully display the function prototype
 
 A more complex example: 
 wxWidgets uses the following macro:
