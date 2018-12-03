@@ -1,6 +1,6 @@
 Welcome to the CodeLite wiki!
 
 ## Building CodeLite
-### [Linux ](https://github.com/eranif/codelite/wiki/Building-CodeLite-on-Linux)
-### [Windows](https://github.com/eranif/codelite/wiki/Windows)
+- [Linux ](https://github.com/eranif/codelite/wiki/Building-CodeLite-on-Linux)
+- [Windows](https://github.com/eranif/codelite/wiki/Windows)
 
