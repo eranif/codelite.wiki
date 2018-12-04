@@ -1,4 +1,4 @@
-Welcome to the CodeLite wiki!
+Welcome to the [CodeLite](https://codelite.org) wiki!
 
 ## Building CodeLite
 
