@@ -1,0 +1,106 @@
+==wxWidgets 3.1 Packages and Repositories==
+----
+This page is for the latest development release, wx3.1.1. For the previous development release, wx3.1.0 see [[WxWidgets310Binaries]]. For the latest stable release, wx3.0.4 see [[WxWidgets30Binaries]].
+The CodeLite packages for Linux now use wxWidgets 3.1. As wx3.1 is a development branch, few distros will supply it. I've therefore built 3.1.1 packages for the commonest ones.
+
+:::::: Starting with wx3.1.1 I've built debs against GTK+3 in addition to GTK+2. You should be able to install either or both sorts without conflict.
+:::::: If you install both sets you should be able to choose between them using update-alternatives: <br>
+:::::::: <nowiki> #>update-alternatives --config wx-config</nowiki> <br>
+:::::: Also starting with wx3.1.1, there are openSUSE rpms built against GTK+3 in addition to GTK+2. The fedora ones remain GTK+3, as they were in wx3.1.0. 
+The packages are signed with the CodeLite public key so, if you haven't done so before, you should tell apt or rpm about this by doing as superuser (su or sudo depending on your distro):<br>
+::apt-key adv --fetch-keys http://repos.codelite.org/CodeLite.asc
+or
+::rpm --import http://repos.codelite.org/CodeLite.asc
+
+===Ubuntu and debian===
+If you use a debian-based distro there are the following wxWidgets repositories available:
+{|
+|  !! Repository !! Available Versions !! Component
+|-
+! debian  || <nowiki>http://repos.codelite.org/wx3.1.1/debian/</nowiki> || stretch || libs 
+|-
+! ubuntu  || <nowiki>http://repos.codelite.org/wx3.1.1/ubuntu/</nowiki> || xenial artful bionic cosmic || universe 
+|}
+The repositories also contain wx3.1.0 builds for debian stretch, and ubuntu trusty wily yakkety and zesty. These are also available via [[WxWidgets310Binaries]].
+The ubuntu ones should also work on other *buntus of the same version, and on derivatives e.g. Mint.
+Now let apt know that the repository exits. If you use an apt front-end e.g. synaptic, tell it to Add a repository, using as data the appropriate entry in the table above.
+If you do things by hand, add the appropriate url to /etc/apt/sources.list. 
+Become superuser and either use a text editor to edit /etc/apt/sources.list, adding a line similar to:
+::<nowiki>deb http://repos.codelite.org/wx3.1.1/debian/ stretch libs</nowiki>
+or, in a terminal, do something like:
+::<nowiki>sudo apt-add-repository 'deb http://repos.codelite.org/wx3.1.1/ubuntu/ cosmic universe'</nowiki>
+The line to add is different for different distros/versions; choose the appropriate one:
+{|
+! Distro/release !! Line to append
+|-
+!debian stretch ||deb <nowiki>http://repos.codelite.org/wx3.1.1/debian/</nowiki> stretch libs
+|-
+!ubuntu xenial ||deb <nowiki>http://repos.codelite.org/wx3.1.1/ubuntu/</nowiki> xenial universe
+|-
+!ubuntu artful ||deb <nowiki>http://repos.codelite.org/wx3.1.1/ubuntu/</nowiki> artful universe
+|-
+!ubuntu bionic ||deb <nowiki>http://repos.codelite.org/wx3.1.1/ubuntu/</nowiki> bionic universe
+|-
+!ubuntu cosmic ||deb <nowiki>http://repos.codelite.org/wx3.1.1/ubuntu/</nowiki> cosmic universe
+|}
+You then need update the repositories. In synaptic, click the '''Reload''' button. If you're doing things by hand, do:
+::<nowiki>apt-get update</nowiki>
+Synaptic users can then select and install as usual. By hand you can do, for GTK+2 debs:
+::apt-get install libwxbase3.1-0-unofficial \
+::::::::libwxbase3.1-dev \
+::::::::libwxgtk3.1-0-unofficial \
+::::::::libwxgtk3.1-dev \
+::::::::wx3.1-headers \
+::::::::wx-common \
+::::::::libwxgtk-webview3.1-0-unofficial \
+::::::::libwxgtk-webview3.1-dev \
+::::::::libwxgtk-media3.1-0-unofficial \
+::::::::libwxgtk-media3.1-dev \
+::::::::libwxbase3.1-0-unofficial-dbg \
+::::::::libwxgtk3.1-0-unofficial-dbg \
+::::::::libwxgtk-webview3.1-0-unofficial-dbg \
+::::::::libwxgtk-media3.1-0-unofficial-dbg \
+::::::::wx3.1-i18n \
+::::::::wx3.1-examples
+
+The equivalent command for the GTK+3 debs is:
+::apt-get install libwxbase3.1-0-unofficial3 \
+::::::::libwxbase3.1unofficial3-dev \
+::::::::libwxgtk3.1-0-unofficial3 \
+::::::::libwxgtk3.1unofficial3-dev \
+::::::::wx3.1-headers \
+::::::::wx-common \
+::::::::libwxgtk-media3.1-0-unofficial3 \
+::::::::libwxgtk-media3.1unofficial3-dev \
+::::::::libwxgtk-webview3.1-0-unofficial3 \
+::::::::libwxgtk-webview3.1unofficial3-dev \
+::::::::libwxbase3.1-0-unofficial3-dbg \
+::::::::libwxgtk3.1-0-unofficial3-dbg \
+::::::::libwxgtk-webview3.1-0-unofficial3-dbg \
+::::::::libwxgtk-media3.1-0-unofficial3-dbg \
+::::::::wx3.1-i18n \
+::::::::wx3.1-examples
+
+The first 6 of the debs are required; the others optional (and of decreasing importance).
+wx-common and wx3.1-i18n will conflict with the distro's wx2.8 equivalents. That is unlikely to matter too much; but wx-common contains wxrc so, if you use this, be aware that there may be differences after upgrading.
+===Fedora and openSUSE===
+There are currently rpms available for fedora 27, 28 and 29, and openSUSE 42.3 (leap); openSUSE 15 provides its own wxWidgets 3.1.1. For previous versions of these distros see [[WxWidgets310Binaries]].
+{|
+|-
+! Distro !! Release !! i386 !! x86_64 
+|-
+!fedora ||27 ||[http://repos.codelite.org/wx3.1.1/wx3.1-packages/fedora/27/wxBase31-3.1.1-2.fc27.i686.rpm wx-base-unicode] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/fedora/27/wxGTK31-3.1.1-2.fc27.i686.rpm wxGTK31 ] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/fedora/27/wxGTK31-devel-3.1.1-2.fc27.i686.rpm wxGTK31-devel ] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/fedora/27/wxGTK31-gl-3.1.1-2.fc27.i686.rpm wxGTK31-gl ] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/fedora/27/wxGTK31-media-3.1.1-2.fc27.i686.rpm wxGTK31-media ] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/fedora/27/wxGTK31-debuginfo-3.1.1-2.fc27.i686.rpm wxGTK31-debuginfo ] ||[http://repos.codelite.org/wx3.1.1/wx3.1-packages/fedora/27/wxBase31-3.1.1-2.fc27.x86_64.rpm wx-base-unicode ] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/fedora/27/wxGTK31-3.1.1-2.fc27.x86_64.rpm wxGTK31 ] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/fedora/27/wxGTK31-devel-3.1.1-2.fc27.x86_64.rpm wxGTK31-devel ] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/fedora/27/wxGTK31-gl-3.1.1-2.fc27.x86_64.rpm wxGTK31-gl ] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/fedora/27/wxGTK31-media-3.1.1-2.fc27.x86_64.rpm wxGTK31-media ] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/fedora/27/wxGTK31-debuginfo-3.1.1-2.fc27.x86_64.rpm wxGTK31-debuginfo ]
+|-
+!fedora ||28 ||[http://repos.codelite.org/wx3.1.1/wx3.1-packages/fedora/28/wxBase31-3.1.1-2.fc28.i686.rpm wx-base-unicode] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/fedora/28/wxGTK31-3.1.1-2.fc28.i686.rpm wxGTK31 ] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/fedora/28/wxGTK31-devel-3.1.1-2.fc28.i686.rpm wxGTK31-devel ] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/fedora/28/wxGTK31-gl-3.1.1-2.fc28.i686.rpm wxGTK31-gl ] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/fedora/28/wxGTK31-media-3.1.1-2.fc28.i686.rpm wxGTK31-media ] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/fedora/28/wxGTK31-debuginfo-3.1.1-2.fc28.i686.rpm wxGTK31-debuginfo ] ||[http://repos.codelite.org/wx3.1.1/wx3.1-packages/fedora/28/wxBase31-3.1.1-2.fc28.x86_64.rpm wx-base-unicode ] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/fedora/28/wxGTK31-3.1.1-2.fc28.x86_64.rpm wxGTK31 ] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/fedora/28/wxGTK31-devel-3.1.1-2.fc28.x86_64.rpm wxGTK31-devel ] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/fedora/28/wxGTK31-gl-3.1.1-2.fc28.x86_64.rpm wxGTK31-gl ] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/fedora/28/wxGTK31-media-3.1.1-2.fc28.x86_64.rpm wxGTK31-media ] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/fedora/28/wxGTK31-debuginfo-3.1.1-2.fc28.x86_64.rpm wxGTK31-debuginfo ]
+|-
+!fedora ||29 ||[http://repos.codelite.org/wx3.1.1/wx3.1-packages/fedora/29/wxBase31-3.1.1-2.fc29.i686.rpm wx-base-unicode] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/fedora/29/wxGTK31-3.1.1-2.fc29.i686.rpm wxGTK31 ] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/fedora/29/wxGTK31-devel-3.1.1-2.fc29.i686.rpm wxGTK31-devel ] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/fedora/29/wxGTK31-gl-3.1.1-2.fc29.i686.rpm wxGTK31-gl ] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/fedora/29/wxGTK31-media-3.1.1-2.fc29.i686.rpm wxGTK31-media ] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/fedora/29/wxGTK31-debuginfo-3.1.1-2.fc29.i686.rpm wxGTK31-debuginfo ] ||[http://repos.codelite.org/wx3.1.1/wx3.1-packages/fedora/29/wxBase31-3.1.1-2.fc29.x86_64.rpm wx-base-unicode ] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/fedora/29/wxGTK31-3.1.1-2.fc29.x86_64.rpm wxGTK31 ] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/fedora/29/wxGTK31-devel-3.1.1-2.fc29.x86_64.rpm wxGTK31-devel ] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/fedora/29/wxGTK31-gl-3.1.1-2.fc29.x86_64.rpm wxGTK31-gl ] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/fedora/29/wxGTK31-media-3.1.1-2.fc29.x86_64.rpm wxGTK31-media ] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/fedora/29/wxGTK31-debuginfo-3.1.1-2.fc29.x86_64.rpm wxGTK31-debuginfo ]
+|-
+!openSUSE GTK+2 ||42.3 ||&nbsp;||[http://repos.codelite.org/wx3.1.1/wx3.1-packages/suse/42.3/gtk2/libwx_baseu-suse42.3-3.1.1-0.x86_64.rpm libwx_baseu_net] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/suse/42.3/gtk2/libwx_baseu-suse42.3-3.1.1-0.x86_64.rpm libwx_baseu] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/suse/42.3/gtk2/libwx_baseu_xml-suse42.3-3.1.1-0.x86_64.rpm libwx_baseu_xml] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/suse/42.3/gtk2/libwx_gtk2u_adv-suse42.3-3.1.1-0.x86_64.rpm libwx_gtk2u_adv] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/suse/42.3/gtk2/libwx_gtk2u_aui-suse42.3-3.1.1-0.x86_64.rpm libwx_gtk2u_aui] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/suse/42.3/gtk2/libwx_gtk2u_core-suse42.3-3.1.1-0.x86_64.rpm libwx_gtk2u_core] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/suse/42.3/gtk2/libwx_gtk2u_gl-suse42.3-3.1.1-0.x86_64.rpm libwx_gtk2u_gl] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/suse/42.3/gtk2/libwx_gtk2u_html-suse42.3-3.1.1-0.x86_64.rpm libwx_gtk2u_html] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/suse/42.3/gtk2/libwx_gtk2u_media-suse42.3-3.1.1-0.x86_64.rpm libwx_gtk2u_media] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/suse/42.3/gtk2/libwx_gtk2u_propgrid-suse42.3-3.1.1-0.x86_64.rpm libwx_gtk2u_propgrid] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/suse/42.3/gtk2/libwx_gtk2u_qa-suse42.3-3.1.1-0.x86_64.rpm libwx_gtk2u_qa] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/suse/42.3/gtk2/libwx_gtk2u_ribbon-suse42.3-3.1.1-0.x86_64.rpm libwx_gtk2u_ribbon] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/suse/42.3/gtk2/libwx_gtk2u_richtext-suse42.3-3.1.1-0.x86_64.rpm libwx_gtk2u_richtext] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/suse/42.3/gtk2/libwx_gtk2u_stc-suse42.3-3.1.1-0.x86_64.rpm libwx_gtk2u_stc] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/suse/42.3/gtk2/libwx_gtk2u_webview-suse42.3-3.1.1-0.x86_64.rpm libwx_gtk2u_webview] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/suse/42.3/gtk2/libwx_gtk2u_xrc-suse42.3-3.1.1-0.x86_64.rpm libwx_gtk2u_xrc] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/suse/42.3/gtk2/wxWidgets2-3_1-devel-3.1.1-0.x86_64.rpm wxWidgets2-3_1-devel] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/suse/42.3/gtk2/wxWidgets2-3_1-plugin-sound_sdlu-3_1-3.1.1-0.x86_64.rpm wxWidgets2-3_1-plugin-sound_sdlu]
+|-
+!openSUSE GTK+3 ||42.3 ||&nbsp;||[http://repos.codelite.org/wx3.1.1/wx3.1-packages/suse/42.3/libwx_baseu-suse42.3-3.1.1-0.x86_64.rpm libwx_baseu_net] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/suse/42.3/libwx_baseu-suse42.3-3.1.1-0.x86_64.rpm libwx_baseu] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/suse/42.3/libwx_baseu_xml-suse42.3-3.1.1-0.x86_64.rpm libwx_baseu_xml] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/suse/42.3/libwx_gtk3u_adv-suse42.3-3.1.1-0.x86_64.rpm libwx_gtk3u_adv] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/suse/42.3/libwx_gtk3u_aui-suse42.3-3.1.1-0.x86_64.rpm libwx_gtk3u_aui] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/suse/42.3/libwx_gtk3u_core-suse42.3-3.1.1-0.x86_64.rpm libwx_gtk3u_core] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/suse/42.3/libwx_gtk3u_gl-suse42.3-3.1.1-0.x86_64.rpm libwx_gtk3u_gl] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/suse/42.3/libwx_gtk3u_html-suse42.3-3.1.1-0.x86_64.rpm libwx_gtk3u_html] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/suse/42.3/libwx_gtk3u_media-suse42.3-3.1.1-0.x86_64.rpm libwx_gtk3u_media] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/suse/42.3/libwx_gtk3u_propgrid-suse42.3-3.1.1-0.x86_64.rpm libwx_gtk3u_propgrid] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/suse/42.3/libwx_gtk3u_qa-suse42.3-3.1.1-0.x86_64.rpm libwx_gtk3u_qa] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/suse/42.3/libwx_gtk3u_ribbon-suse42.3-3.1.1-0.x86_64.rpm libwx_gtk3u_ribbon] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/suse/42.3/libwx_gtk3u_richtext-suse42.3-3.1.1-0.x86_64.rpm libwx_gtk3u_richtext] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/suse/42.3/libwx_gtk3u_stc-suse42.3-3.1.1-0.x86_64.rpm libwx_gtk3u_stc] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/suse/42.3/libwx_gtk3u_webview-suse42.3-3.1.1-0.x86_64.rpm libwx_gtk3u_webview] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/suse/42.3/libwx_gtk3u_xrc-suse42.3-3.1.1-0.x86_64.rpm libwx_gtk2u_xrc] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/suse/42.3/wxWidgets-3_1-devel-3.1.1-0.x86_64.rpm wxWidgets-3_1-devel] [http://repos.codelite.org/wx3.1.1/wx3.1-packages/suse/42.3/wxWidgets-3_1-plugin-sound_sdlu-3_1-3.1.1-0.x86_64.rpm wxWidgets-3_1-plugin-sound_sdlu]
+|}
+There are also source rpms for [http://repos.codelite.org/wx3.1.1/wx3.1-packages/fedora/wxGTK31-3.1.1-2.fc.src.rpm  Fedora], and [http://repos.codelite.org/wx3.1.1/wx3.1-packages/suse/wxWidgets-3_1-3.1.1-0.src.rpm  openSUSE GTK+2] and [http://repos.codelite.org/wx3.1.1/wx3.1-packages/suse/wxWidgets-3_1-3.1.1-0.src.rpm  openSUSE GTK+3].
+Either download the required rpms and install them as usual, or download and install in one step; e.g.
+
+ rpm -Uvh http://repos.codelite.org/wx3.1.1/wx3.1-packages/suse/42.3/libwx_baseu-suse42.3-3.1.1-0.x86_64.rpm
+Note that some of these rpms conflict with the wx2.8 devel ones.
