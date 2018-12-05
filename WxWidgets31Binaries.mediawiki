@@ -8,10 +8,16 @@ The CodeLite packages for Linux now use wxWidgets 3.1. As wx3.1 is a development
 :::::::: <nowiki> #>update-alternatives --config wx-config</nowiki> <br>
 :::::: Also starting with wx3.1.1, there are openSUSE rpms built against GTK+3 in addition to GTK+2. The fedora ones remain GTK+3, as they were in wx3.1.0. 
 The packages are signed with the CodeLite public key so, if you haven't done so before, you should tell apt or rpm about this by doing as superuser (su or sudo depending on your distro):<br>
-::apt-key adv --fetch-keys http://repos.codelite.org/CodeLite.asc
-or
-::rpm --import http://repos.codelite.org/CodeLite.asc
 
+```
+apt-key adv --fetch-keys http://repos.codelite.org/CodeLite.asc
+```
+
+or
+
+```
+rpm --import http://repos.codelite.org/CodeLite.asc
+```
 ===Ubuntu and debian===
 If you use a debian-based distro there are the following wxWidgets repositories available:
 {|
@@ -26,9 +32,16 @@ The ubuntu ones should also work on other *buntus of the same version, and on de
 Now let apt know that the repository exits. If you use an apt front-end e.g. synaptic, tell it to Add a repository, using as data the appropriate entry in the table above.
 If you do things by hand, add the appropriate url to /etc/apt/sources.list. 
 Become superuser and either use a text editor to edit /etc/apt/sources.list, adding a line similar to:
-::<nowiki>deb http://repos.codelite.org/wx3.1.1/debian/ stretch libs</nowiki>
+
+```
+deb http://repos.codelite.org/wx3.1.1/debian/ stretch libs
+```
+
 or, in a terminal, do something like:
-::<nowiki>sudo apt-add-repository 'deb http://repos.codelite.org/wx3.1.1/ubuntu/ cosmic universe'</nowiki>
+```
+sudo apt-add-repository 'deb http://repos.codelite.org/wx3.1.1/ubuntu/ cosmic universe'
+```
+
 The line to add is different for different distros/versions; choose the appropriate one:
 {|
 ! Distro/release !! Line to append
