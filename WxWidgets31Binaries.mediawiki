@@ -3,11 +3,14 @@
 This page is for the latest development release, wx3.1.1. For the previous development release, wx3.1.0 see [[WxWidgets310Binaries]]. For the latest stable release, wx3.0.4 see [[WxWidgets30Binaries]].
 The CodeLite packages for Linux now use wxWidgets 3.1. As wx3.1 is a development branch, few distros will supply it. I've therefore built 3.1.1 packages for the commonest ones.
 
-:::::: Starting with wx3.1.1 I've built debs against GTK+3 in addition to GTK+2. You should be able to install either or both sorts without conflict.
-:::::: If you install both sets you should be able to choose between them using update-alternatives: <br>
-:::::: `#>update-alternatives --config wx-config`
-:::::: Also starting with wx3.1.1, there are openSUSE rpms built against GTK+3 in addition to GTK+2. The fedora ones remain GTK+3, as they were in wx3.1.0. 
-The packages are signed with the CodeLite public key so, if you haven't done so before, you should tell apt or rpm about this by doing as superuser (su or sudo depending on your distro):<br>
+Starting with wx3.1.1 I've built debs against GTK+3 in addition to GTK+2. You should be able to install either or both sorts without conflict.
+If you install both sets you should be able to choose between them using update-alternatives:
+
+`#>update-alternatives --config wx-config`
+
+Also starting with wx3.1.1, there are openSUSE rpms built against GTK+3 in addition to GTK+2. The fedora ones remain GTK+3, as they were in wx3.1.0.
+
+The packages are signed with the CodeLite public key so, if you haven't done so before, you should tell apt or rpm about this by doing as superuser (su or sudo depending on your distro):
 
 ```
 apt-key adv --fetch-keys http://repos.codelite.org/CodeLite.asc
