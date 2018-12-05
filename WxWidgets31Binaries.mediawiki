@@ -57,42 +57,49 @@ The line to add is different for different distros/versions; choose the appropri
 !ubuntu cosmic ||deb <nowiki>http://repos.codelite.org/wx3.1.1/ubuntu/</nowiki> cosmic universe
 |}
 You then need update the repositories. In synaptic, click the '''Reload''' button. If you're doing things by hand, do:
-::<nowiki>apt-get update</nowiki>
-Synaptic users can then select and install as usual. By hand you can do, for GTK+2 debs:
-::apt-get install libwxbase3.1-0-unofficial \
-::::::::libwxbase3.1-dev \
-::::::::libwxgtk3.1-0-unofficial \
-::::::::libwxgtk3.1-dev \
-::::::::wx3.1-headers \
-::::::::wx-common \
-::::::::libwxgtk-webview3.1-0-unofficial \
-::::::::libwxgtk-webview3.1-dev \
-::::::::libwxgtk-media3.1-0-unofficial \
-::::::::libwxgtk-media3.1-dev \
-::::::::libwxbase3.1-0-unofficial-dbg \
-::::::::libwxgtk3.1-0-unofficial-dbg \
-::::::::libwxgtk-webview3.1-0-unofficial-dbg \
-::::::::libwxgtk-media3.1-0-unofficial-dbg \
-::::::::wx3.1-i18n \
-::::::::wx3.1-examples
+```
+apt-get update
+```
 
+Synaptic users can then select and install as usual. By hand you can do, for GTK+2 debs:
+
+```bash
+apt-get install libwxbase3.1-0-unofficial \
+    libwxbase3.1-dev \
+    libwxgtk3.1-0-unofficial \
+    libwxgtk3.1-dev \
+    wx3.1-headers \
+    wx-common \
+    libwxgtk-webview3.1-0-unofficial \
+    libwxgtk-webview3.1-dev \
+    libwxgtk-media3.1-0-unofficial \
+    libwxgtk-media3.1-dev \
+    libwxbase3.1-0-unofficial-dbg \
+    libwxgtk3.1-0-unofficial-dbg \
+    libwxgtk-webview3.1-0-unofficial-dbg \
+    libwxgtk-media3.1-0-unofficial-dbg \
+    wx3.1-i18n \
+    wx3.1-examples
+```
 The equivalent command for the GTK+3 debs is:
-::apt-get install libwxbase3.1-0-unofficial3 \
-::::::::libwxbase3.1unofficial3-dev \
-::::::::libwxgtk3.1-0-unofficial3 \
-::::::::libwxgtk3.1unofficial3-dev \
-::::::::wx3.1-headers \
-::::::::wx-common \
-::::::::libwxgtk-media3.1-0-unofficial3 \
-::::::::libwxgtk-media3.1unofficial3-dev \
-::::::::libwxgtk-webview3.1-0-unofficial3 \
-::::::::libwxgtk-webview3.1unofficial3-dev \
-::::::::libwxbase3.1-0-unofficial3-dbg \
-::::::::libwxgtk3.1-0-unofficial3-dbg \
-::::::::libwxgtk-webview3.1-0-unofficial3-dbg \
-::::::::libwxgtk-media3.1-0-unofficial3-dbg \
-::::::::wx3.1-i18n \
-::::::::wx3.1-examples
+```bash
+apt-get install libwxbase3.1-0-unofficial3 \
+    libwxbase3.1unofficial3-dev \
+    libwxgtk3.1-0-unofficial3 \
+    libwxgtk3.1unofficial3-dev \
+    wx3.1-headers \
+    wx-common \
+    libwxgtk-media3.1-0-unofficial3 \
+    libwxgtk-media3.1unofficial3-dev \
+    libwxgtk-webview3.1-0-unofficial3 \
+    libwxgtk-webview3.1unofficial3-dev \
+    libwxbase3.1-0-unofficial3-dbg \
+    libwxgtk3.1-0-unofficial3-dbg \
+    libwxgtk-webview3.1-0-unofficial3-dbg \
+    libwxgtk-media3.1-0-unofficial3-dbg \
+    wx3.1-i18n \
+    wx3.1-examples
+```
 
 The first 6 of the debs are required; the others optional (and of decreasing importance).
 wx-common and wx3.1-i18n will conflict with the distro's wx2.8 equivalents. That is unlikely to matter too much; but wx-common contains wxrc so, if you use this, be aware that there may be differences after upgrading.
