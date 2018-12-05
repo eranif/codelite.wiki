@@ -6,6 +6,6 @@ Welcome to the [CodeLite](https://codelite.org) wiki!
 - [Windows](https://github.com/eranif/codelite/wiki/Windows)
 - [macOS](https://github.com/eranif/codelite/wiki/macOS)
 
-### Install wxWidgets
+## Install wxWidgets
 
 - [Linux](https://github.com/eranif/codelite/wiki/WxWidgets31Binaries)
