@@ -1,3 +1,5 @@
+__TOC__
+
 ==wxWidgets 3.1 Packages and Repositories==
 ----
 This page is for the latest development release, wx3.1.1. For the previous development release, wx3.1.0 see [[WxWidgets310Binaries]]. For the latest stable release, wx3.0.4 see [[WxWidgets30Binaries]].
