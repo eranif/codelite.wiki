@@ -2,7 +2,7 @@
 
 To build CodeLite on you computer you will need these packages:
 
-* The gtk development package: often called libgtk2.0-dev or wxGTK-devel or similar
+* The gtk development package: often called libgtk-3.0-dev or gtk3-devel or similar
 * `pkg-config` (which usually comes with the gtk dev package)
 * The `build-essential` package (or the relevant bit of it: g++, make etc)
 * `git`
@@ -12,7 +12,7 @@ You can use the following command on Ubuntu:
 
 ```bash
 sudo apt-get install     
-        libgtk2.0-dev    
+        libgtk-3.0-dev    
         pkg-config       
         build-essential  
         git              
@@ -29,29 +29,25 @@ sudo apt-get install
 
 # Building wxWidgets
 
-First, you will need to build wxWidgets (the below example shows how to build wxWidgets against GTK2):
+First, you will need to build wxWidgets (the example below shows how to build wxWidgets against GTK+3):
 
 ```bash
-cd /home/eran/devl
+cd ~/devl
 git clone https://github.com/eranif/wxWidgets.git
-cd /home/eran/devl/wxWidgets
+cd ~/devl/wxWidgets
 git submodule init
 git submodule update
 mkdir build-release
 cd build-release
-../configure --disable-debug_flag
+../configure --with-gtk=3
 make -j8 && sudo make install
 ```
-
-* If you wish to build for GTK3, change the configure line to include `--with-gtk=3`
-* Replace `/home/eran/` with your actual user name
-
 # Building and installing CodeLite
 
-Assuming you checked out your CodeLite sources into `/home/eran/devl/codelite`:
+Assuming you checked out your CodeLite sources into `~/devl/codelite`:
 
 ```bash
-cd /home/eran/devl/codelite
+cd ~/devl/codelite
 mkdir build-release
 cd build-release
 cmake -DCMAKE_BUILD_TYPE=Release .. -DCOPY_WX_LIBS=1
@@ -68,6 +64,6 @@ However, you can use this command to uninstall CodeLite which was previously ins
 `sudo make install` command:
 
 ```bash
-cd /home/eran/devl/codelite/build-release
+cd ~/devl/codelite/build-release
 sudo xargs rm < install_manifest.txt
 ```
